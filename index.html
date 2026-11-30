@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Moj budžet</title>
+<title>My Piggy Bank</title>
 <meta name="theme-color" content="#F2F4F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F151C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Budžet">
+<meta name="apple-mobile-web-app-title" content="My Piggy Bank">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -118,7 +118,10 @@ h3.sh-h{font-family:var(--font-num);font-size:15px;font-weight:600;letter-spacin
 .bank-balances b{display:block;font-family:var(--font-num);font-size:14px;line-height:1.2;overflow-wrap:anywhere;margin-top:3px}
 .bank-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .bank-actions .btn-save{grid-column:1/-1;margin:0;min-height:50px;background:linear-gradient(100deg,var(--save),color-mix(in srgb,var(--save) 75%,#9b2852));box-shadow:0 5px 13px color-mix(in srgb,var(--save) 20%,transparent)}
+.bank-actions .bank-income{color:#fff;background:linear-gradient(100deg,var(--inc),color-mix(in srgb,var(--inc) 72%,#155440));box-shadow:0 5px 13px color-mix(in srgb,var(--inc) 20%,transparent)}
 .bank-secondary{min-height:46px;padding:0 10px;font-size:14px;background:color-mix(in srgb,var(--surface) 85%,transparent);border-color:color-mix(in srgb,var(--save) 22%,var(--line))}
+.bank-deposit{color:var(--save);background:var(--save-soft);border-color:color-mix(in srgb,var(--save) 23%,var(--line))}
+.bank-withdraw{color:var(--spend);background:var(--spend-soft);border-color:color-mix(in srgb,var(--spend) 20%,var(--line))}
 @media(max-width:370px){.bank-balances{gap:5px}.bank-balances>div{padding:8px 6px}.bank-balances b{font-size:12px}.bank-secondary{font-size:12px}}
 .piggy{width:84px;height:75px;flex:none}
 .piggy .b{fill:var(--save-soft);stroke:var(--save);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
@@ -141,6 +144,13 @@ h3.sh-h{font-family:var(--font-num);font-size:15px;font-weight:600;letter-spacin
 /* pločice */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;min-height:96px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;min-width:0}
+.tile{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.tile:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--kc);opacity:.7}
+.tile.k-expense{background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--spend-soft) 48%,var(--surface)))}
+.tile.k-income{background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--inc-soft) 55%,var(--surface)))}
+.tile.k-save{background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--save-soft) 55%,var(--surface)))}
+.tile .ic{box-shadow:0 3px 9px color-mix(in srgb,var(--kc) 13%,transparent);border:1px solid color-mix(in srgb,var(--kc) 10%,transparent)}
+.tile:active{box-shadow:0 7px 17px color-mix(in srgb,var(--kc) 16%,transparent)}
 .tn{font-weight:600;overflow-wrap:anywhere}
 .ts{font-size:13px;color:var(--muted);margin-top:-6px}
 .ic{width:40px;height:40px;border-radius:12px;background:var(--ks);color:var(--kc);display:grid;place-items:center;flex:none}
@@ -223,6 +233,9 @@ tr.now .mbtn{color:var(--spend)}
 .sh-sub{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
 input,select{width:100%;min-height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+input[type="date"]{display:block;width:100%;min-height:48px;border-radius:12px;padding:0 12px;appearance:none;-webkit-appearance:none}
+.source-wrap{padding:11px 12px 12px;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--save-soft)}
+.source-wrap label{margin:0 0 7px;color:var(--ink)}
 input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:58px}
 .err{color:var(--danger);font-size:14px;min-height:20px;margin-top:6px}
 .actions{display:flex;gap:10px;margin-top:10px}
@@ -258,7 +271,7 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
 <ellipse cx="163" cy="119" rx="13" ry="11" fill="#FFB3CB"/>
 <ellipse cx="158" cy="119" rx="2" ry="3.2" fill="#A82250"/><ellipse cx="168" cy="119" rx="2" ry="3.2" fill="#A82250"/>
 <circle cx="142" cy="104" r="4.6" fill="#5B1630"/><circle cx="143.6" cy="102.4" r="1.4" fill="#fff"/>
-</g></svg><!--/LOGO--><div class="t">Moj budžet</div></div>
+</g></svg><!--/LOGO--><div class="t">My Piggy Bank</div></div>
 <script>
 (function(){
   var s=document.getElementById('splash');if(!s)return;
@@ -278,7 +291,7 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
 <div id="boot" class="wrap" hidden><p class="empty">Učitavam…</p></div>
 
 <div id="setup" class="wrap" hidden>
-  <header class="head"><div class="app">Moj budžet</div></header>
+  <header class="head"><div class="app">My Piggy Bank</div></header>
   <div class="card">
     <h2 class="sh-title">Još nije podešeno</h2>
     <p>Aplikacija još nema podatke za Firebase. Otvori datoteku <b>firebase-config.js</b> i upiši podatke iz Firebase-a, kako piše u uputstvu.</p>
@@ -288,7 +301,7 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
 <div id="authView" class="wrap auth" hidden>
   <div class="auth-top">
     <div id="authPig"></div>
-    <h1>Moj budžet</h1>
+    <h1>My Piggy Bank</h1>
     <p>Prijavi se da tvoji podaci budu sačuvani na nalogu i dostupni i kad nema interneta.</p>
   </div>
   <form id="authForm" class="card" novalidate>
@@ -307,7 +320,7 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
   <div class="wrap">
     <header class="head">
       <div>
-        <div class="app">Moj budžet</div>
+        <div class="app">My Piggy Bank</div>
         <div class="today" id="today"></div>
       </div>
       <div class="head-r">
@@ -337,6 +350,10 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
     </div>
     <label for="fAmt">Iznos (din)</label>
     <input class="amt" id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0">
+    <div class="source-wrap" id="fSourceWrap" hidden>
+      <label for="fSource">Odakle je novac?</label>
+      <select id="fSource"><option value="income">Iz prihoda</option><option value="other">Drugi izvor</option></select>
+    </div>
     <label for="fDate">Datum</label>
     <input id="fDate" type="date">
     <label for="fNote">Napomena (nije obavezno)</label>
@@ -370,7 +387,7 @@ input.amt{font-family:var(--font-num);font-size:26px;font-weight:700;min-height:
       <label for="cName">Nova kategorija</label>
       <input id="cName" type="text" maxlength="24" placeholder="npr. Internet">
       <label for="cKind">Vrsta</label>
-      <select id="cKind"><option value="expense">Trošak</option><option value="income">Prihod</option><option value="save">Štednja (kasica)</option></select>
+      <select id="cKind"><option value="expense">Trošak</option><option value="income">Prihodi</option><option value="save">Štednja (kasica)</option></select>
       <div class="actions"><button type="submit" class="btn primary">Dodaj kategoriju</button></div>
     </form>
 
