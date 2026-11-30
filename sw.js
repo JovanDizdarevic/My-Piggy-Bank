@@ -1,6 +1,6 @@
 // Service worker: čuva datoteke aplikacije da se otvara i bez interneta.
 // Kad menjaš datoteke aplikacije, povećaj broj u CACHE (npr. budzet-v2).
-const CACHE = 'budzet-v2';
+const CACHE = 'budzet-v3';
 const ASSETS = [
   './',
   './index.html',
