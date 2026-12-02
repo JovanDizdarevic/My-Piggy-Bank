@@ -1,7 +1,7 @@
 {
-  "name": "Moj budžet",
-  "short_name": "Budžet",
-  "description": "Kasica, troškovi i prihodi po mesecima.",
+  "name": "My Piggy Bank",
+  "short_name": "My Piggy Bank",
+  "description": "My Piggy Bank: novac van kasice, kasica, prihodi i troškovi po mesecima.",
   "lang": "sr",
   "start_url": "./",
   "scope": "./",
